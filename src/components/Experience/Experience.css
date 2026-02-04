@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+.experience {
+  min-height: 100vh;
+  padding: 100px 40px;
+  background: #0a0f1b;
+  color: #fff;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: #64ffda30;
+  border-radius: 2px;
+}
+
+.timeline-card {
+  position: relative;
+  width: 50%;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.timeline-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-card.left {
+  align-self: flex-start;
+  padding-right: 60px;
+}
+
+.timeline-card.right {
+  align-self: flex-end;
+  padding-left: 60px;
+}
+
+/* الدائرة */
+.timeline-dot {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background: #64ffda;
+  border-radius: 50%;
+  border: 3px solid #0ea5e9;
+  box-shadow: 0 0 15px #64ffda50;
+  z-index: 2;
+}
+
+.timeline-card.right .timeline-dot {
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.timeline-content {
+  background: rgba(255,255,255,0.05);
+  padding: 25px 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(100,255,218,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: left;
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(100,255,218,0.3);
+  border: 1px solid #64ffda;
+}
+
+.timeline-content h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.timeline-content h4 {
+  font-size: 18px;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.timeline-content span {
+  font-size: 14px;
+  color: #64ffda;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.timeline-content ul {
+  list-style: disc inside;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.timeline-content li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 20px;
+  }
+
+  .timeline-card {
+    width: 100%;
+    padding-left: 60px !important;
+    padding-right: 0 !important;
+  }
+
+  .timeline-dot {
+    left: 20px !important;
+  }
+}
